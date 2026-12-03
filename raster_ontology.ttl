@@ -15,7 +15,7 @@ raso: a owl:Ontology ;
     rdfs:label "Raster ontology"@en , "Ontología de ráster"@es ;
     rdfs:comment "Ontology for annotating raster datasets"@en , 
     	"Ontología para anotar datos rásters"@es ;
-    owl:versionInfo 0.4 ;
+    owl:versionInfo "0.4" ;
     dc:creator  <https://www.gsic.uva.es/members/guiveg> ;
     dc:date "2025-10-03"^^xsd:date ;
     vann:preferredNamespacePrefix "raso" . #The preferred namespace prefix to use when using terms from this vocabulary in an XML document.
@@ -72,7 +72,7 @@ dcat:Dataset a rdfs:Class , owl:Class ;
   rdfs:label "Dataset"@en ;
   rdfs:comment "A collection of data, published or curated by a single source, and available for access or download in one or more representations."@en ;
   rdfs:comment "Una colección de datos, publicados o conservados por una única fuente, y disponibles para ser accedidos o descargados en uno o más formatos."@es ;
-  rdfs:isDefinedBy <http://www.w3.org/TR/vocab-dcat/> .
+  rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
   
 raso:RasterDataset a owl:Class , rdfs:Class ;
   rdfs:subClassOf dcat:Dataset ;
@@ -103,8 +103,8 @@ raso:Pixel a owl:Class , rdfs:Class ;
 
 raso:Band a owl:Class , rdfs:Class ;
   rdfs:label "Band"@en , "Banda"@es ;
-  rdfs:comment "One of the sample values of a raster, captured in each pixel"@en , 
-  	"Uno de los valores que se toman de un ráster, capturado en cada píxel"@es ; 
+  rdfs:comment "Layer of a raster dataset that provides one value per pixel, e.g., the values for one month"@en , 
+  	"Capa de un conjunto de datos ráster que proporciona un valor por píxel, p. ej., los valores de un mes"@es ; 
   rdfs:isDefinedBy raso: . 
 
 raso:Measurement a owl:Class , rdfs:Class ;
@@ -115,6 +115,8 @@ raso:Measurement a owl:Class , rdfs:Class ;
 
 raso:Variable a owl:Class , rdfs:Class ;
   rdfs:label "Variable"@en , "Variable"@es ;
+  rdfs:comment "Quantity represented in a raster dataset, with a measurement unit"@en , 
+  	"Magnitud representada en un conjunto de datos ráster, con una unidad de medida"@es ;
   rdfs:isDefinedBy raso: . 
   
 dc:PeriodOfTime a owl:Class , rdfs:Class ;
@@ -127,7 +129,7 @@ foaf:Organization a owl:Class , rdfs:Class ;
   rdfs:subClassOf foaf:Agent ;
   rdfs:label "Organization"@en , "Organización"@es ;
   rdfs:comment "The Organization class represents a kind of Agent corresponding to social instititutions such as companies, societies, etc."@en ;
-  rdfs:comment "La clase Organization representa un tipo de Agent correspondiente a instituciones sociales como compañías, sociedades, etc.."@es .
+  rdfs:comment "La clase Organization representa un tipo de Agent correspondiente a instituciones sociales como compañías, sociedades, etc."@es .
 
 
 #################################################################
@@ -166,7 +168,7 @@ raso:hasGrid a owl:ObjectProperty , rdf:Property ;
   rdfs:isDefinedBy raso: .
   
 raso:hasCell a owl:ObjectProperty , rdf:Property ;
-  rdfs:label "has cell"@en , "en celda"@es ;
+  rdfs:label "has cell"@en , "tiene celda"@es ;
   rdfs:domain raso:Pixel ;
   rdfs:range raso:Cell ;
   rdfs:isDefinedBy raso: .
@@ -345,85 +347,98 @@ dcat:temporalResolution a owl:DatatypeProperty , rdf:Property ;
   rdfs:comment "minimum time period resolvable in a dataset."@en ;
   rdfs:comment "período de tiempo mínimo en el conjunto de datos."@es ;
   rdfs:range xsd:duration ;
-  rdfs:isDefinedBy <https://www.w3.org/TR/vocab-dcat-2/> .
+  rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
 
 
 # data props de Pixel (atajos)
 
 raso:hasValueYear a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in year"@en ;
   rdfs:label "tiene valor en año"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth01 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in January"@en ;
   rdfs:label "tiene valor en enero"@es ; 
   rdfs:isDefinedBy raso: .
 
 raso:hasValueMonth02 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in February"@en ;
   rdfs:label "tiene valor en febrero"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth03 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in March"@en ;
   rdfs:label "tiene valor en marzo"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth04 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in April"@en ;
   rdfs:label "tiene valor en abril"@es ; 
   rdfs:isDefinedBy raso: .
 
 raso:hasValueMonth05 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in May"@en ;
   rdfs:label "tiene valor en mayo"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth06 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in June"@en ;
   rdfs:label "tiene valor en junio"@es ; 
   rdfs:isDefinedBy raso: .
 
 raso:hasValueMonth07 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in July"@en ;
   rdfs:label "tiene valor en julio"@es ; 
   rdfs:isDefinedBy raso: .
 
 raso:hasValueMonth08 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in August"@en ;
   rdfs:label "tiene valor en agosto"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth09 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in September"@en ;
   rdfs:label "tiene valor en septiembre"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth10 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in October"@en ;
   rdfs:label "tiene valor en octubre"@es ; 
   rdfs:isDefinedBy raso: .
 
 raso:hasValueMonth11 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in November"@en ;
   rdfs:label "tiene valor en noviembre"@es ; 
   rdfs:isDefinedBy raso: .
   
 raso:hasValueMonth12 a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Pixel ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value in December"@en ;
   rdfs:label "tiene valor en diciembre"@es ; 
   rdfs:isDefinedBy raso: .
@@ -433,6 +448,7 @@ raso:hasValueMonth12 a owl:DatatypeProperty , rdf:Property ;
 
 raso:hasValue a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain raso:Measurement ;
+  rdfs:range xsd:decimal ;
   rdfs:label "has value"@en ;
   rdfs:label "tiene valor"@es ; 
   rdfs:isDefinedBy raso: .
@@ -466,15 +482,15 @@ dcat:startDate a owl:DatatypeProperty , rdf:Property ;
   rdfs:label "fecha inicio"@es ;
   skos:scopeNote "El rango de esta propiedad es intencionalmente genérico con el propósito de permitir distintos niveles de precisión temporal para especificar el comienzo de un período. Por ejemplo, puede expresarse como una fecha (xsd:date), una fecha y un tiempo (xsd:dateTime), o un año (xsd:gYear)."@es ;
   skos:scopeNote "The range of this property is intentionally generic, with the purpose of allowing different level of temporal precision for specifying the start of a period. E.g., it can be expressed with a date (xsd:date), a date and time (xsd:dateTime), or a year (xsd:gYear)."@en ;
-  rdfs:isDefinedBy <https://www.w3.org/TR/vocab-dcat-2/> .
+  rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
   
 dcat:endDate a owl:DatatypeProperty , rdf:Property ;
   rdfs:domain dc:PeriodOfTime ;
   rdfs:label "end date"@en ;
   rdfs:label "fecha fin"@es ;
-  skos:scopeNote "El rango de esta propiedad es intencionalmente genérico con el propósito de permitir distintos niveles de precisión temporal para especificar el comienzo de un período. Por ejemplo, puede expresarse como una fecha (xsd:date), una fecha y un tiempo (xsd:dateTime), o un año (xsd:gYear)."@es ;
-  skos:scopeNote "The range of this property is intentionally generic, with the purpose of allowing different level of temporal precision for specifying the start of a period. E.g., it can be expressed with a date (xsd:date), a date and time (xsd:dateTime), or a year (xsd:gYear)."@en ;
-  rdfs:isDefinedBy <https://www.w3.org/TR/vocab-dcat-2/> .
+  skos:scopeNote "El rango de esta propiedad es intencionalmente genérico con el propósito de permitir distintos niveles de precisión temporal para especificar el final de un período. Por ejemplo, puede expresarse como una fecha (xsd:date), una fecha y un tiempo (xsd:dateTime), o un año (xsd:gYear)."@es ;
+  skos:scopeNote "The range of this property is intentionally generic, with the purpose of allowing different level of temporal precision for specifying the end of a period. E.g., it can be expressed with a date (xsd:date), a date and time (xsd:dateTime), or a year (xsd:gYear)."@en ;
+  rdfs:isDefinedBy <http://www.w3.org/ns/dcat#> .
 
 
 # data props de RasterDataset o Band
